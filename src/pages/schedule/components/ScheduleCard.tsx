@@ -29,7 +29,7 @@ export function ScheduleCard({
   );
 
   useEffect(() => {
-    async function handleGetGroups() {
+    async function handleGetSchedule() {
       setIsLoading(true);
       // const result = await scheduleApi.getSchedule({ date: selectedDate });
       const result = { success: true, data: mockSchedule};
@@ -41,7 +41,7 @@ export function ScheduleCard({
         setAllSchedule(result.data);
       }
     }
-    handleGetGroups();
+    handleGetSchedule();
   }, [selectedDate]);
 
   return (

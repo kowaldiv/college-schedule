@@ -3,13 +3,15 @@ import { mockGroups } from "@/src/api/test.data";
 import { Dropdown } from "@/src/ui/components/atoms/Dropdown";
 import { ErrorBadge } from "@/src/ui/components/atoms/ErrorBadge";
 import { Typography } from "@/src/ui/components/atoms/Typography";
-import { useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 
 interface WeekDaysProps {
   onSelectGroup: (date: string) => void;
 }
 
-export function ChooseGroup({ onSelectGroup }: WeekDaysProps) {
+export const ChooseGroup = memo(function ChooseGroup({
+  onSelectGroup,
+}: WeekDaysProps) {
   const [groups, setGroups] = useState<Group[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage] = useState<string | null>(null); // вернуть потом!!!!! TODO:
@@ -53,7 +55,7 @@ export function ChooseGroup({ onSelectGroup }: WeekDaysProps) {
             Группа:
           </Typography>
           <Dropdown
-          className="min-w-40"
+            className="min-w-40"
             disabled={isLoading}
             value={selectedGroup}
             onChange={handleGroupChange}
@@ -64,4 +66,4 @@ export function ChooseGroup({ onSelectGroup }: WeekDaysProps) {
       </div>
     </div>
   );
-}
+});

@@ -1,12 +1,13 @@
 import { createBrowserRouter } from "react-router-dom";
 import { lazy, Suspense } from "react";
 import { DASHBOARD_PAGES } from "../config/pages-url.config";
+import { LoadingPage } from "../pages/LoadingPage";
 
 const WelcomePage = lazy(() => import("@/src/pages/welcome/WelcomePage"));
 const SchedulePage = lazy(() => import("@/src/pages/schedule/SchedulePage"));
 
 export function LazyPage({ children }: { children: React.ReactNode }) {
-  return <Suspense fallback={"Загрузка страницы..."}>{children}</Suspense>;
+  return <Suspense fallback={<LoadingPage />}>{children}</Suspense>;
 }
 
 // eslint-disable-next-line react-refresh/only-export-components
