@@ -1,6 +1,11 @@
 import { api } from "./http-client";
 
-export interface LessonDto {
+export interface Group {
+  id: number;
+  name: string;
+}
+
+export interface Lesson {
   subjectName: string;
   teacherName: string;
   classroom: string;
@@ -8,19 +13,23 @@ export interface LessonDto {
   endTime: string;
 }
 
-export interface ScheduleDto {
-  groupName: string;
-  lessons: LessonDto[];
+export interface GetScheduleParams {
+  // groupName: string;
+  date: string;
 }
 
-// то какие данные нам нужны для запроса
-export interface GetScheduleParams {
+export interface ScheduleDto {
   groupName: string;
-  date: number;
+  lessons: Lesson[];
 }
 
 export const scheduleApi = {
+  // Получить группы
+  getgroups: () => api.get<Group[]>(`/group`),
+
   // Получить расписание группы
-  getSchedule: (params: GetScheduleParams) => 
-    api.get<ScheduleDto>(`/schedule?groupName=${params.groupName}&date=${params.date}`),
+  getSchedule: (params: GetScheduleParams) =>
+    api.get<ScheduleDto[]>(
+      `/schedule?institution_id=1&date=${params.date}`,
+    ),
 };
