@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Typography } from "@/src/ui/components/atoms/Typography";
 import { WeekDays } from "./components/WeekDays";
-import { ScheduleCard } from "./components/ScheduleCard";
+import { ScheduleList } from "./components/ScheduleList";
 import { getTargetDate } from "@/src/utils/get-target-date";
 import { ChooseGroup } from "./components/ChooseGroup";
 
@@ -16,7 +16,7 @@ export default function SchedulePage() {
 
       <div className="mt-6 space-y-3">
         {selectedGroupId ? (
-          <ScheduleCard
+          <ScheduleList
             selectedDate={selectedDate}
             selectedGroupId={selectedGroupId}
           />

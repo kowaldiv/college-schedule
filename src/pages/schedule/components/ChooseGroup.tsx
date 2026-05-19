@@ -1,6 +1,6 @@
 import { scheduleApi, type Group } from "@/src/api/schedule.api";
 import { Dropdown } from "@/src/ui/components/atoms/Dropdown";
-import { ErrorBadge } from "@/src/ui/components/atoms/ErrorBadge";
+import { ErrorBadge } from "@/src/ui/components/molecules/ErrorBadge";
 import { Typography } from "@/src/ui/components/atoms/Typography";
 import { memo, useEffect, useMemo, useState } from "react";
 

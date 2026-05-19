@@ -1,6 +1,7 @@
 import axios from "axios";
 import { API_KEY, BACKEND_API } from "@/src/config/backend-api";
 import { checkResponse } from "../utils/check-response/check-response";
+import { ApiError } from "../utils/check-response/api-errors";
 
 class HttpClient {
   private baseUrl: string;
@@ -14,26 +15,31 @@ class HttpClient {
   ): Promise<
     { success: true; data: T } | { success: false; userMessage: string }
   > {
-    const res = await axios.get(`${this.baseUrl}${path}`, {
-      headers: {
-        "Content-Type": "application/json",
-        "X-Api-Key": API_KEY,
-      },
-    });
+    try {
+      const res = await axios.get(`${this.baseUrl}${path}`, {
+        headers: {
+          "Content-Type": "application/json",
+          "X-Api-Key": API_KEY,
+        },
+      });
 
-    const result = await checkResponse<T>(res);
-    console.log(result);
-    if (!result.success) {
+      const data = await checkResponse<T>(res);
+      return { success: true, data: data };
+    } catch (err) {
+      if (err instanceof ApiError) {
+        console.log(`API Error (${err.statusCode}): ${err.userMessage}`);
+        return {
+          success: false,
+          userMessage: err.userMessage,
+        };
+      }
+
+      console.error("Unknown error:", err);
       return {
         success: false,
-        userMessage: result.userMessage,
+        userMessage: "Непредвиденная ошибка!",
       };
     }
-
-    return {
-      success: true,
-      data: result.data,
-    };
   }
 
   async post<T extends object, B = unknown>(
@@ -42,22 +48,32 @@ class HttpClient {
   ): Promise<
     { success: true; data: T } | { success: false; userMessage: string }
   > {
-    const res = await axios.post(`${this.baseUrl}${path}`, body, {
-      headers: { "Content-Type": "application/json" },
-    });
+    try {
+      const res = await axios.post(`${this.baseUrl}${path}`, body, {
+        headers: { "Content-Type": "application/json" },
+      });
 
-    const result = await checkResponse<T>(res);
-    if (!result.success) {
+      const data = await checkResponse<T>(res);
+
+      return {
+        success: true,
+        data: data,
+      };
+    } catch (err) {
+      if (err instanceof ApiError) {
+        console.log(`API Error (${err.statusCode}): ${err.userMessage}`);
+        return {
+          success: false,
+          userMessage: err.userMessage,
+        };
+      }
+
+      console.error("Unknown error:", err);
       return {
         success: false,
-        userMessage: result.userMessage,
+        userMessage: "Непредвиденная ошибка!",
       };
     }
-
-    return {
-      success: true,
-      data: result.data,
-    };
   }
 
   async put<T extends object, B = unknown>(
@@ -66,40 +82,58 @@ class HttpClient {
   ): Promise<
     { success: true; data: T } | { success: false; userMessage: string }
   > {
-    const res = await axios.put(`${this.baseUrl}${path}`, body, {
-      headers: { "Content-Type": "application/json" },
-    });
+    try {
+      const res = await axios.put(`${this.baseUrl}${path}`, body, {
+        headers: { "Content-Type": "application/json" },
+      });
 
-    const result = await checkResponse<T>(res);
-    if (!result.success) {
+      const data = await checkResponse<T>(res);
+
+      return {
+        success: true,
+        data: data,
+      };
+    } catch (err) {
+      if (err instanceof ApiError) {
+        console.log(`API Error (${err.statusCode}): ${err.userMessage}`);
+        return {
+          success: false,
+          userMessage: err.userMessage,
+        };
+      }
+
+      console.error("Unknown error:", err);
       return {
         success: false,
-        userMessage: result.userMessage,
+        userMessage: "Непредвиденная ошибка!",
       };
     }
-
-    return {
-      success: true,
-      data: result.data,
-    };
   }
 
   async delete(
     path: string,
   ): Promise<{ success: true } | { success: false; userMessage: string }> {
-    const res = await axios.delete(`${this.baseUrl}${path}`);
+    try {
+      const res = await axios.delete(`${this.baseUrl}${path}`);
 
-    const result = await checkResponse(res);
-    if (!result.success) {
+      await checkResponse(res);
+
+      return { success: true };
+    } catch (err) {
+      if (err instanceof ApiError) {
+        console.log(`API Error (${err.statusCode}): ${err.userMessage}`);
+        return {
+          success: false,
+          userMessage: err.userMessage,
+        };
+      }
+
+      console.error("Unknown error:", err);
       return {
         success: false,
-        userMessage: result.userMessage,
+        userMessage: "Непредвиденная ошибка!",
       };
     }
-
-    return {
-      success: true,
-    };
   }
 }
 

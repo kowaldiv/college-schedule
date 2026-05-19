@@ -28,7 +28,6 @@ export const scheduleApi = {
 
   // Получить расписание группы
   getSchedule: (params: GetScheduleParams) => {
-    console.log(params);
-    return api.get<Lesson[]>(`/lessons?institution_id=1&date=2026-01-20`);
+    return api.get<Lesson[]>(`/lessons?institution_id=1&date=${params.date}`);
   },
 };

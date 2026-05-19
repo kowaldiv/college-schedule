@@ -1,7 +1,20 @@
 import { useState } from "react";
 import { Button } from "../atoms/Button";
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({
+  labels,
+  variant,
+  className,
+  text,
+}: {
+  labels?: {
+    initial: React.ReactNode;
+    success: React.ReactNode;
+  };
+  variant?: "primary" | "default";
+  className?: string;
+  text: string;
+}) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -15,8 +28,18 @@ export function CopyButton({ text }: { text: string }) {
   };
 
   return (
-    <Button onClick={handleCopy}>
-      {copied ? "✅ Скопировано" : "📋 Копировать"}
+    <Button
+      variant={variant}
+      className={`${className} border border-border`}
+      onClick={handleCopy}
+    >
+      {labels
+        ? copied
+          ? labels.success
+          : labels.initial
+        : copied
+          ? "✅ Скопировано"
+          : "📋 Копировать"}
     </Button>
   );
 }
