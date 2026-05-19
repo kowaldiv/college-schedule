@@ -1,4 +1,5 @@
 import type { Lesson } from "../api/schedule.api";
+import { formatTime } from "./fromat-time";
 
 export function formatScheduleForSharing({
   schedule,
@@ -9,24 +10,25 @@ export function formatScheduleForSharing({
   date: string;
   group: string;
 }) {
-  return `
-      🎉 Расписание на ${date}
-      📚 Для группы ${group}
-      ──────────────────────
-      ${
-        schedule
-          ? schedule.map((lesson) => {
-              return `
-          ${getNumberEmoji(lesson.num)} ${lesson.name}
-          🧑‍🏫 ${lesson.teacher_name}
-          🚪 ${lesson.cab_num}
-          ⌛️ ${lesson.start_time}-${lesson.end_time}
+  let result = ` 🎉 Расписание на ${date}\n`;
+  result += ` 📚 Для группы ${group}\n`;
+  result += `────────────────\n`;
 
-          `;
-            })
-          : "Пока нету расписания!"
-      }
-    `;
+  if (schedule && schedule.length > 0) {
+    for (const lesson of schedule) {
+      const formattedStartTime = formatTime(lesson.start_time);
+      const formattedEndTime = formatTime(lesson.end_time);
+
+      result += `\n ${getNumberEmoji(lesson.num)} ${lesson.name}\n`;
+      result += ` 🧑‍🏫 ${lesson.teacher_name}\n`;
+      result += ` 🚪 ${lesson.cab_num}\n`;
+      result += ` ⌛️ ${formattedStartTime}-${formattedEndTime}\n`;
+    }
+  } else {
+    result += `❌ Пока нету расписания!`;
+  }
+
+  return result;
 }
 
 function getNumberEmoji(num: number): string {

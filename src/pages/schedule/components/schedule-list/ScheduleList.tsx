@@ -4,8 +4,8 @@ import { scheduleApi, type Lesson } from "@/src/api/schedule.api";
 import { ErrorBadge } from "@/src/ui/components/molecules/ErrorBadge";
 import { Loader } from "@/src/ui/components/atoms/Loader";
 import { Typography } from "@/src/ui/components/atoms/Typography";
-// import { CopyButton } from "@/src/ui/components/molecules/CopyButton";
-// import { formatScheduleForSharing } from "@/src/utils/format-schedule-for-sharing";
+import { CopyButton } from "@/src/ui/components/molecules/CopyButton";
+import { formatScheduleForSharing } from "@/src/utils/format-schedule-for-sharing";
 
 function getScheduleByGroup(
   allSchedule: Lesson[],
@@ -18,14 +18,15 @@ function getScheduleByGroup(
 
 export function ScheduleList({
   selectedDate,
-  selectedGroupId,
+  selectedGroup,
 }: {
   selectedDate: string;
-  selectedGroupId: number;
+  selectedGroup: { selectedGroupId: number; selectedGroupName: string };
 }) {
   const [allSchedule, setAllSchedule] = useState<Lesson[] | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const { selectedGroupId, selectedGroupName } = selectedGroup;
 
   const schedule = useMemo(() => {
     if (!allSchedule) return null;
@@ -51,18 +52,18 @@ export function ScheduleList({
     <div>
       <div className="flex justify-between items-center">
         <Typography variant="h6">{selectedDate}</Typography>
-        {/* <CopyButton
+        <CopyButton
           variant="default"
           text={formatScheduleForSharing({
             schedule: schedule,
-            group,
+            group: selectedGroupName,
             date: selectedDate,
           })}
           labels={{
             initial: "Скопировать расписание!",
             success: "Расписание скопированно!",
           }}
-        /> */}
+        />
       </div>
       {isLoading ? (
         <Loader />

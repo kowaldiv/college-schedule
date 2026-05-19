@@ -5,7 +5,13 @@ import { Typography } from "@/src/ui/components/atoms/Typography";
 import { memo, useEffect, useMemo, useState } from "react";
 
 interface WeekDaysProps {
-  onSelectGroup: (id: number) => void;
+  onSelectGroup: ({
+    selectedGroupId,
+    selectedGroupName,
+  }: {
+    selectedGroupId: number;
+    selectedGroupName: string;
+  }) => void;
 }
 
 export const ChooseGroup = memo(function ChooseGroup({
@@ -47,7 +53,10 @@ export const ChooseGroup = memo(function ChooseGroup({
     // Находим группу по названию и передаём id
     const selectedGroup = groups.find((group) => group.name === name);
     if (selectedGroup) {
-      onSelectGroup(selectedGroup.id);
+      onSelectGroup({
+        selectedGroupId: selectedGroup.id,
+        selectedGroupName: selectedGroup.name,
+      });
     }
   };
 

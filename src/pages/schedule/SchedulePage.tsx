@@ -1,24 +1,27 @@
 import { useState } from "react";
 import { Typography } from "@/src/ui/components/atoms/Typography";
 import { WeekDays } from "./components/WeekDays";
-import { ScheduleList } from "./components/ScheduleList";
+import { ScheduleList } from "./components/schedule-list/ScheduleList";
 import { getTargetDate } from "@/src/utils/get-target-date";
 import { ChooseGroup } from "./components/ChooseGroup";
 
 export default function SchedulePage() {
   const [selectedDate, setSelectedDate] = useState(getTargetDate());
-  const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
+  const [selectedGroup, setSelectedGroup] = useState<{
+    selectedGroupId: number;
+    selectedGroupName: string;
+  } | null>(null);
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <ChooseGroup onSelectGroup={setSelectedGroupId} />
+      <ChooseGroup onSelectGroup={setSelectedGroup} />
       <WeekDays selectedDate={selectedDate} onSelectDate={setSelectedDate} />
 
       <div className="mt-6 space-y-3">
-        {selectedGroupId ? (
+        {selectedGroup ? (
           <ScheduleList
             selectedDate={selectedDate}
-            selectedGroupId={selectedGroupId}
+            selectedGroup={selectedGroup}
           />
         ) : (
           <div className="text-center py-12">
