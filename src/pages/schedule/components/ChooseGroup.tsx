@@ -1,12 +1,11 @@
-import { type Group } from "@/src/api/schedule.api";
-import { mockGroups } from "@/src/api/test.data";
+import { scheduleApi, type Group } from "@/src/api/schedule.api";
 import { Dropdown } from "@/src/ui/components/atoms/Dropdown";
 import { ErrorBadge } from "@/src/ui/components/atoms/ErrorBadge";
 import { Typography } from "@/src/ui/components/atoms/Typography";
 import { memo, useEffect, useMemo, useState } from "react";
 
 interface WeekDaysProps {
-  onSelectGroup: (date: string) => void;
+  onSelectGroup: (id: number) => void;
 }
 
 export const ChooseGroup = memo(function ChooseGroup({
@@ -14,7 +13,7 @@ export const ChooseGroup = memo(function ChooseGroup({
 }: WeekDaysProps) {
   const [groups, setGroups] = useState<Group[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [errorMessage] = useState<string | null>(null); // вернуть потом!!!!! TODO:
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [selectedGroup, setSelectedGroup] = useState<string>("");
 
   const groupOptions = useMemo(
@@ -29,11 +28,10 @@ export const ChooseGroup = memo(function ChooseGroup({
   useEffect(() => {
     async function handleGetGroups() {
       setIsLoading(true);
-      // const result = await scheduleApi.getgroups();
-      const result = { success: true, data: mockGroups };
+      const result = await scheduleApi.getgroups();
       setIsLoading(false);
       if (!result.success) {
-        // setErrorMessage(result.userMessage);
+        setErrorMessage(result.userMessage);
         return;
       } else {
         setGroups(result.data);
@@ -42,9 +40,15 @@ export const ChooseGroup = memo(function ChooseGroup({
     handleGetGroups();
   }, []);
 
-  const handleGroupChange = (value: string) => {
-    setSelectedGroup(value);
-    onSelectGroup(value);
+  const handleGroupChange = (groupName: string | number) => {
+    const name = String(groupName);
+    setSelectedGroup(name);
+
+    // Находим группу по названию и передаём id
+    const selectedGroup = groups.find((group) => group.name === name);
+    if (selectedGroup) {
+      onSelectGroup(selectedGroup.id);
+    }
   };
 
   return (

@@ -18,7 +18,7 @@ export function Dropdown({
   return (
     <div className="relative">
       <select
-        className={`p-2 border border-border bg-surface rounded-lg focus:outline-none appearance-none ${className}`}
+        className={`p-2 border border-border bg-surface rounded-lg focus:outline-none appearance-none ${className} ${disabled && "opacity-50"}`}
         value={value}
         onChange={(e) => onChange?.(e.target.value)}
         disabled={disabled}

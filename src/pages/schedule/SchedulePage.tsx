@@ -7,18 +7,18 @@ import { ChooseGroup } from "./components/ChooseGroup";
 
 export default function SchedulePage() {
   const [selectedDate, setSelectedDate] = useState(getTargetDate());
-  const [selectedGroup, setSelectedGroup] = useState<string | null>(null);
+  const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-6">
-      <ChooseGroup onSelectGroup={setSelectedGroup} />
+      <ChooseGroup onSelectGroup={setSelectedGroupId} />
       <WeekDays selectedDate={selectedDate} onSelectDate={setSelectedDate} />
 
       <div className="mt-6 space-y-3">
-        {selectedGroup ? (
+        {selectedGroupId ? (
           <ScheduleCard
             selectedDate={selectedDate}
-            selectedGroup={selectedGroup}
+            selectedGroupId={selectedGroupId}
           />
         ) : (
           <div className="text-center py-12">

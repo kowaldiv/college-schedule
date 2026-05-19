@@ -6,11 +6,15 @@ export interface Group {
 }
 
 export interface Lesson {
-  subjectName: string;
-  teacherName: string;
-  classroom: string;
-  startTime: string;
-  endTime: string;
+  id: number;
+  name: string; // subjectName
+  cab_num: string; // classroom
+  teacher_name: string; // teacherName
+  start_time: string; // startTime (ISO формат)
+  end_time: string; // endTime (ISO формат)
+  num: number; // номер пары
+  group_id: number;
+  institution_id: number;
 }
 
 export interface GetScheduleParams {
@@ -18,18 +22,13 @@ export interface GetScheduleParams {
   date: string;
 }
 
-export interface ScheduleDto {
-  groupName: string;
-  lessons: Lesson[];
-}
-
 export const scheduleApi = {
   // Получить группы
-  getgroups: () => api.get<Group[]>(`/group`),
+  getgroups: () => api.get<Group[]>(`/group?institution_id=1`),
 
   // Получить расписание группы
-  getSchedule: (params: GetScheduleParams) =>
-    api.get<ScheduleDto[]>(
-      `/schedule?institution_id=1&date=${params.date}`,
-    ),
+  getSchedule: (params: GetScheduleParams) => {
+    console.log(params);
+    return api.get<Lesson[]>(`/lessons?institution_id=1&date=2026-01-20`);
+  },
 };

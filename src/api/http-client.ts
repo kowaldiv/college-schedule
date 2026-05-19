@@ -1,5 +1,5 @@
 import axios from "axios";
-import { BACKEND_API } from "@/src/config/backend-api";
+import { API_KEY, BACKEND_API } from "@/src/config/backend-api";
 import { checkResponse } from "../utils/check-response/check-response";
 
 class HttpClient {
@@ -14,9 +14,15 @@ class HttpClient {
   ): Promise<
     { success: true; data: T } | { success: false; userMessage: string }
   > {
-    const res = await axios.get(`${this.baseUrl}${path}`);
+    const res = await axios.get(`${this.baseUrl}${path}`, {
+      headers: {
+        "Content-Type": "application/json",
+        "X-Api-Key": API_KEY,
+      },
+    });
 
     const result = await checkResponse<T>(res);
+    console.log(result);
     if (!result.success) {
       return {
         success: false,
